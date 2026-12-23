@@ -71,7 +71,7 @@ def expected():
         b += 1
     slots = {(x, y): seed for x, y, seed, _ in SEOUL["slots"]}
     on = [p for p, seed in slots.items() if hash01(p[1], 0, seed) >= .18 and hash01(*p, seed) < .32]
-    lines = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in (ROOT / "scripts").rglob("*.py") if p.name != "build_presentation.py")
+    lines = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in (ROOT / "scripts").rglob("*.py") if not p.name.startswith("build_"))
     return {
         "days|0": "365", "lit|0": str(len(LIT)), "dark|0": str(365 - len(LIT)), "share|0": f"{100 * len(LIT) / 365:.0f}", "total|0": str(N["total"]),
         "levels.4|0": str(sum(d["level"] == 4 for d in DAYS)), "june.lit|0": str(len(june)), "june.top|0": str(sum(d["level"] == 4 for d in june)),

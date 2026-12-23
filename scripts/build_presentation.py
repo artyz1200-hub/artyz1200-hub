@@ -296,7 +296,7 @@ def numbers(days: list[dict], end: date, svg: str) -> dict:
         "june": {"lit": len(june), "top": sum(d["level"] == 4 for d in june)},
         "gap": {"from": gap[0], "to": gap[1], "days": gap[2]},
         "window": {"date": lit[0]["date"], "leaves": (date.fromisoformat(lit[0]["date"]) + timedelta(days=365)).isoformat()},
-        "code": {"lines": sum(len(f.read_text(encoding="utf-8").splitlines()) for f in (ROOT / "scripts").rglob("*.py") if f != Path(__file__).resolve())},
+        "code": {"lines": sum(len(f.read_text(encoding="utf-8").splitlines()) for f in (ROOT / "scripts").rglob("*.py") if not f.name.startswith("build_"))},
         "months": len(year), "months_with_work": len(worked & set(year)), **facts,
     }
 
