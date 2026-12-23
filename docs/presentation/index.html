@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>343 Dark Windows</title>
+<meta name="description" content="One year of GitHub activity as a wall of windows, and what the dark ones do not show.">
+<meta name="theme-color" content="#04020a">
+<meta property="og:title" content="343 Dark Windows">
+<meta property="og:description" content="One year of GitHub activity as a wall of windows, and what the dark ones do not show.">
+<meta property="og:image" content="https://artyz1200-hub.github.io/artyz1200-hub/presentation/img/cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%238a2fd6' d='M0 0h7v7H0z'/%3E%3Cpath fill='%23e6fdff' d='M2 2h3v3H2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<canvas id="seoul" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<main id="deck" aria-label="Presentation">
+
+<section class="scene" id="s1" aria-label="Somebody was here">
+  <div class="text low" data-at="0">
+    <h1>Somebody<br>was here.</h1>
+    <p class="lead"><span data-n="window.date|date"></span></p>
+    <p class="cap cue"><span class="mouse">Click or press the right arrow</span><span class="touch">Tap to go on</span></p>
+  </div>
+  <aside class="note" data-sec="20">This is one lit window. It is the thirtieth of December, and somebody was here. That was me. Let us take a step back.</aside>
+</section>
+
+<section class="scene" id="s2" aria-label="One window is one day">
+  <div class="text top" data-at="0">
+    <h2>One window is one day.</h2>
+    <p class="lead">My last year on GitHub. If I did something there, the window has light.</p>
+  </div>
+  <div class="text top" data-at="1">
+    <h2>Brighter means a busier day.</h2>
+    <p class="lead">Only compared with my own other days.</p>
+  </div>
+  <aside class="note" data-sec="35">One window is one day. The whole wall is my last year on GitHub, and my profile page really shows it like this. A brighter window means a busier day. But it only compares me with myself, not with other people.</aside>
+</section>
+
+<section class="scene" id="s3" aria-label="How many windows are lit?">
+  <div class="text top" data-at="0">
+    <h2>How many are lit?</h2>
+    <p class="lead"><span data-n="days|0"></span> days. Drag along the wall to guess.</p>
+  </div>
+  <p class="guess" aria-hidden="true" data-at="0"><b>?</b><span class="cap">your guess</span></p>
+  <input class="over" type="range" min="0" max="365" step="1" value="0" aria-label="Your guess: how many of the 365 windows are lit">
+  <aside class="note" data-sec="35">Before I show you the answer: how many of these windows are lit? You can drag along the wall. Say a number out loud, or just keep it in your head.</aside>
+</section>
+
+<section class="scene" id="s4" aria-label="Only 22 of 365">
+  <div class="text top" data-at="0">
+    <h2>Only <span data-n="lit|0"></span> of <span data-n="days|0"></span>.</h2>
+    <p class="lead"><span data-n="dark|0"></span> windows stay dark.<span class="guessed"></span></p>
+  </div>
+  <aside class="note" data-sec="25">It is twenty-two. Three hundred and forty-three windows stay dark. If you only see this wall, you may think that I do not do very much.</aside>
+</section>
+
+<section class="scene" id="s5" aria-label="The pretty city is invented">
+  <div class="text top" data-at="0">
+    <h2>The pretty city is invented.</h2>
+    <p class="lead">It is on top of the same profile. <span data-n="code.lines|int"></span> lines of Python paint it.</p>
+  </div>
+  <div class="text top" data-at="1">
+    <h2>One new number, a new night.</h2>
+    <p class="lead">A formula lights the windows. Nobody lives here.</p>
+  </div>
+  <button type="button" class="roll" data-at="1">Roll again</button>
+  <p class="cap foot">Every window gets a number between 0 and 1. Below <span data-n="skyline.density|2"></span> it can have light. From scripts/neon/scene.py</p>
+  <aside class="note" data-sec="30">The same profile has a second city, right at the top. It looks alive, but it is invented. Python code paints every pixel, and a formula decides which windows are lit. I change one number, and I get a new night. Nobody lives here.</aside>
+</section>
+
+<section class="scene" id="s6" aria-label="It looks like nobody is home">
+  <div class="text top" data-at="0">
+    <h2>Now give it my real year.</h2>
+    <p class="lead">Behind the train, the city gets my real share of lit windows.</p>
+  </div>
+  <div class="text top" data-at="1">
+    <h2>It looks like nobody is home.</h2>
+    <p class="lead">Only the windows changed.</p>
+  </div>
+  <div class="side real" aria-hidden="true"><b><span data-n="share|0"></span>%</b><span>lit in my real year</span></div>
+  <div class="side fake" aria-hidden="true"><b><span data-n="skyline.share|0"></span>%</b><span>lit by the formula</span></div>
+  <div class="rail"><input type="range" min="0" max="100" step="1" value="0" aria-label="Drive the train. Behind it, the city gets my real share of lit windows."><i aria-hidden="true"></i></div>
+  <p class="cap foot">Drag the train. Real: <span data-n="lit|0"></span> of <span data-n="days|0"></span> days. Invented: <span data-n="skyline.lit|0"></span> of <span data-n="skyline.seen|int"></span> visible windows in the front buildings.</p>
+  <aside class="note" data-sec="45">Now the train brings my real numbers. In front of it, a quarter of the windows is lit. Behind it, only six percent. Same city, same signs. And it looks like nobody is home.</aside>
+</section>
+
+<section class="scene" id="s7" aria-label="June was loud">
+  <div class="text mid" data-at="0">
+    <h2>June was <br>loud.</h2>
+    <p class="lead"><span data-n="june.lit|0"></span> lights in one month, and <span data-n="june.top|0"></span> of my <span data-n="levels.4|0"></span> brightest days.</p>
+  </div>
+  <aside class="note" data-sec="25">Back to the real wall. June was loud: seven lights in one month, and three of my four brightest days. And then something happens.</aside>
+</section>
+
+<section class="scene" id="s8" aria-label="Then 74 dark days">
+  <div class="text low wide" data-at="0">
+    <h2>Then <span data-n="gap.days|0"></span> dark days.</h2>
+    <p class="lead"><span data-n="gap.from|day"></span> to <span data-n="gap.to|day"></span>. Not one light.</p>
+  </div>
+  <div class="text low wide" data-at="1">
+    <h2>Did I stop working?</h2>
+  </div>
+  <aside class="note" data-sec="35">Say nothing while the camera moves. Then: seventy-four days without one light. What do you think? Did I stop working? Wait two seconds before you go on.</aside>
+</section>
+
+<section class="scene" id="s9" aria-label="I had just started a new job">
+  <div class="text low wide" data-at="0">
+    <h2 class="warm">I had just started a new job.</h2>
+    <p class="lead">And I earned <span data-n="september_certificates|word"></span> certificates in September. GitHub saw none of it.</p>
+  </div>
+  <div class="text top" data-at="1">
+    <h2 class="warm">No month was empty.</h2>
+    <p class="lead">I had a job or a team in every month of this year. This wall only counts GitHub.</p>
+  </div>
+  <ul class="jobs" data-at="1"></ul>
+  <p class="cap foot">Warm light is known by month, not by day. Source: the profile README.<span class="tallonly" data-at="1"> Student assistant until August, racing team from April to September, new job since September.</span></p>
+  <aside class="note" data-sec="60">No. I had just started a new job. And I earned six certificates in September. The blinds were down, but the light was on. And it is the same for the whole year: there was a job or a team in every month. A dark window is not an empty day.</aside>
+</section>
+
+<section class="scene" id="s10" aria-label="The wall knows days, not reasons">
+  <div class="text top"><h2>The wall knows days, not reasons.</h2></div>
+  <ul class="panes">
+    <li><b>Sure</b><span>I did something on GitHub on this day.</span></li>
+    <li><b>Roughly</b><span>I had a job in this month. Maybe not on this day.</span></li>
+    <li><b>Unknown</b><span>Work, rest or a holiday. The data cannot say.</span></li>
+  </ul>
+  <p class="cap foot">One person, one year, read on <span data-n="snapshot|date"></span>. The <span data-n="total|0"></span> contributions can be commits, issues, pull requests or reviews.</p>
+  <aside class="note" data-sec="40">Let me be honest about the limits. The lit days are sure. The warm light is only rough: I know the month, not the day. And most single days are simply unknown. This is one person and one year, so it proves nothing about other people.</aside>
+</section>
+
+<section class="scene" id="s11" aria-label="Ask about the dark windows">
+  <div class="text top" data-at="0">
+    <h2>Now light your own year.</h2>
+    <p class="lead"><span class="mouse">Click</span><span class="touch">Tap</span> once: GitHub saw it. Twice: it did not. <span class="count" aria-live="polite"></span></p>
+  </div>
+  <div class="text top" data-at="1">
+    <h2>Ask about the dark windows.</h2>
+    <p class="lead">A profile shows where the light is. Only the person knows the rest.</p>
+  </div>
+  <div class="over grid" data-own data-at="0" tabindex="0" role="application" aria-label="Your own year. Arrow keys move, Enter changes the light of a day."><i aria-hidden="true"></i></div>
+  <aside class="note" data-sec="45">Now it is your turn. Light the days that your own profile would show. Then add the days that it would miss. And the next time you read a profile, of a candidate or a colleague, ask about the dark windows.</aside>
+</section>
+
+<section class="scene" id="s12" aria-label="Somebody was still here">
+  <div class="text low" data-at="0">
+    <h2>On <span data-n="window.leaves|date"></span> this light leaves the wall.</h2>
+    <p class="lead">It only remembers <span data-n="days|0"></span> days.</p>
+  </div>
+  <div class="text low" data-at="1">
+    <h1 class="warm">Somebody<br>was still<br>here.</h1>
+    <div class="end">
+      <img src="img/qr.svg" alt="QR code with the address of the repository">
+      <p class="lead"><a href="https://github.com/artyz1200-hub/artyz1200-hub" target="_blank" rel="noopener"><span>github.com/artyz1200-hub/</span><wbr><span>artyz1200-hub</span></a><button type="button" id="open-credits">Credits and sources</button></p>
+    </div>
+  </div>
+  <aside class="note" data-sec="40">This is the first window again. The wall only remembers one year, so on the thirtieth of December this light goes out for good. But we know it now: somebody was still here. Thank you.</aside>
+</section>
+
+</main>
+
+<nav id="progress" aria-label="Scenes"></nav>
+<button type="button" id="ask" aria-label="Help">?</button>
+<div id="notes" hidden></div>
+<div id="overview" class="sheet" hidden></div>
+<div id="help" class="sheet" hidden>
+  <dl>
+    <dt>→ Space PageDown</dt><dd>next</dd><dt>← PageUp</dt><dd>back</dd><dt>F</dt><dd>full screen</dd>
+    <dt>O</dt><dd>all scenes</dd><dt>N</dt><dd>speaker notes</dd><dt>P</dt><dd>speaker notes in a second window</dd>
+    <dt>C</dt><dd>credits and sources</dd><dt>Tab</dt><dd>go to the train, the wall or a link</dd><dt>Esc</dt><dd>close</dd>
+  </dl>
+</div>
+<div id="credits" class="sheet" hidden>
+  <h2>Credits and sources</h2>
+  <dl>
+    <dt>Lit days</dt><dd>GitHub contribution calendar of <a href="https://github.com/artyz1200-hub" target="_blank" rel="noopener">artyz1200-hub</a>, drawn by the GitHub Action of this repository. The days were read back from the pixels of the city that it published on <span data-n="snapshot|date"></span>.</dd>
+    <dt>Jobs and certificates</dt><dd>README of the same profile. Months only.</dd>
+    <dt>Both cities</dt><dd>Pixel art made by code: scripts/neon in this repository, by Artur (artyz1200-hub).</dd>
+    <dt>Changed for this deck</dt><dd>More sky, river and street, to fill the screen. No fountain, no cars, and the signs do not flicker. The train goes the other way. Close to the glass, the light has a finer grain. Behind the train, the lit windows have the colours of the real wall, and the lights in the background get fewer by the same share. “Roll again” uses the same rule with other start numbers. The blinds with warm light were drawn for this deck.</dd>
+    <dt>Fonts</dt><dd>B612, © 2012 The B612 Project Authors, SIL Open Font License 1.1. Headlines: the pixel letters of scripts/neon/font.py, with “?” and “%” added.</dd>
+    <dt>Libraries</dt><dd>None in the page. The QR code was made with Segno (BSD licence).</dd>
+  </dl>
+  <button type="button" class="close">Close</button>
+</div>
+<p id="live" class="sr" aria-live="polite"></p>
+
+<script src="js/core.js"></script>
+<script src="data/numbers.js"></script>
+<script src="data/wall.js"></script>
+<script src="data/rain.js"></script>
+<script src="js/night.js"></script>
+<script src="js/scene-wall.js"></script>
+<script src="js/scene-seoul.js"></script>
+<script src="data/skyline.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>

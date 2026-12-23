@@ -154,5 +154,10 @@ artur:
     width="100%"
     alt="Animated neon pixel-art megablock whose windows light up with my GitHub contributions"
   />
-  <sub>Every window is a day. The more I commit, the brighter it glows. Rebuilt twice a day by a GitHub Action.</sub>
+  <sub>Every window is a day. The brighter it glows, the more I contributed that day, compared with my other days. Rebuilt twice a day by a GitHub Action.</sub>
+
+<br/>
+
+[![343 Dark Windows](docs/presentation/img/cover.png)](https://artyz1200-hub.github.io/artyz1200-hub/presentation/)
+
 </div>

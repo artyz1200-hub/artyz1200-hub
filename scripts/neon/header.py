@@ -280,12 +280,12 @@ def skyline_svg() -> str:
         body.append(wrap(f'<rect x="0" y="{y}" width="2" height="1" fill="{col}"/>',
                          linear("x", vals, (0, 1), round(dur, 2), extra=f' begin="-{hash01(i, 2, 2) * dur:.2f}s"')))
 
-    # the train crossing the bridge, and its reflection
+    # the train crossing the bridge (its headlights are on the right), and its reflection
     train = Canvas(len(TRAIN[0]), len(TRAIN))
     train.blit(TRAIN, 0, 0)
     tw = train.w
     loop = 14.0
-    move = ("{} 0".format(W + 4), "{} 0".format(-tw - 4), "{} 0".format(-tw - 4))
+    move = ("{} 0".format(-tw - 4), "{} 0".format(W + 4), "{} 0".format(W + 4))
     body.append(f'<g>{linear("transform", move, (0, 0.55, 1), loop, "translate")}'
                 f'{img(train, 0, DECK - train.h)}</g>')
     refl = Canvas(train.w, train.h)
@@ -293,13 +293,13 @@ def skyline_svg() -> str:
     body.append(f'<g opacity="0.28">{linear("transform", move, (0, 0.55, 1), loop, "translate")}'
                 f'{img(refl, 0, 2 * WATER - DECK + 6)}</g>')
 
-    # a hover car crossing the sky
+    # hover cars crossing the sky: the sprite looks right, so the one that flies left is mirrored
     car = Canvas(len(CAR[0]), len(CAR))
     car.blit(CAR, 0, 0)
     body.append(f'<g>{linear("transform", (f"{W + 10} 58", "-20 50", "-20 50"), (0, 0.6, 1), 16, "translate")}'
-                f'{img(car)}<rect x="-14" y="2" width="14" height="1" fill="#ff2e88" opacity="0.35"/></g>')
+                f'<g transform="scale(-1 1) translate(-11 0)">{img(car)}</g><rect x="11" y="2" width="14" height="1" fill="#ff2e88" opacity="0.35"/></g>')
     body.append(f'<g>{linear("transform", ("-20 104", f"{W + 10} 98", f"{W + 10} 98"), (0, 0.5, 1), 21, "translate", extra=" begin=\"-6s\"")}'
-                f'<g transform="scale(-1 1) translate(-11 0)">{img(car)}</g></g>')
+                f'{img(car)}</g>')
 
     body.append(_rain_layers(W, SKY_H, 9))
     return svg(W, SKY_H, "Pixel-art neon Seoul at night: N Seoul Tower, a rainy skyline, "
